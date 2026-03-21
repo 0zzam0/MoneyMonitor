@@ -1,0 +1,90 @@
+[
+  {
+    "ticker": "USDKRW",
+    "name": "USD/KRW",
+    "asset_type": "fx",
+    "region": "KR",
+    "currency": "KRW",
+    "safe_haven": false,
+    "risk_asset": false,
+    "inflation_hedge": false,
+    "data_source": "alpha_vantage"
+  },
+  {
+    "ticker": "DXY",
+    "name": "US Dollar Index",
+    "asset_type": "index",
+    "region": "US",
+    "currency": "USD",
+    "safe_haven": true,
+    "risk_asset": false,
+    "inflation_hedge": false,
+    "data_source": "alpha_vantage"
+  },
+  {
+    "ticker": "GOLD",
+    "name": "Gold",
+    "asset_type": "commodity",
+    "region": "Global",
+    "currency": "USD",
+    "safe_haven": true,
+    "risk_asset": false,
+    "inflation_hedge": true,
+    "data_source": "alpha_vantage"
+  },
+  {
+    "ticker": "SPY",
+    "name": "SPDR S&P 500 ETF Trust",
+    "asset_type": "etf",
+    "region": "US",
+    "currency": "USD",
+    "safe_haven": false,
+    "risk_asset": true,
+    "inflation_hedge": false,
+    "data_source": "alpha_vantage"
+  },
+  {
+    "ticker": "QQQ",
+    "name": "Invesco QQQ Trust",
+    "asset_type": "etf",
+    "region": "US",
+    "currency": "USD",
+    "safe_haven": false,
+    "risk_asset": true,
+    "inflation_hedge": false,
+    "data_source": "alpha_vantage"
+  },
+  {
+    "ticker": "US10Y",
+    "name": "US 10Y Treasury Yield",
+    "asset_type": "rate",
+    "region": "US",
+    "currency": "USD",
+    "safe_haven": true,
+    "risk_asset": false,
+    "inflation_hedge": false,
+    "data_source": "fred"
+  },
+  {
+    "ticker": "WTI",
+    "name": "WTI Crude Oil",
+    "asset_type": "commodity",
+    "region": "Global",
+    "currency": "USD",
+    "safe_haven": false,
+    "risk_asset": false,
+    "inflation_hedge": true,
+    "data_source": "alpha_vantage"
+  },
+  {
+    "ticker": "VIX",
+    "name": "CBOE Volatility Index",
+    "asset_type": "index",
+    "region": "US",
+    "currency": "USD",
+    "safe_haven": true,
+    "risk_asset": false,
+    "inflation_hedge": false,
+    "data_source": "alpha_vantage"
+  }
+]

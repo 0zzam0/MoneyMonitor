@@ -1,0 +1,46 @@
+[
+  {
+    "rule_code": "macro-cpi-up-usd",
+    "trigger_type": "tag",
+    "trigger_key": "cpi_surprise_up",
+    "signal_type": "usd_bullish",
+    "asset_ticker": "DXY",
+    "expected_direction": "up",
+    "weight": 2.0,
+    "horizon": "1w",
+    "enabled": true
+  },
+  {
+    "rule_code": "macro-cpi-up-risk",
+    "trigger_type": "tag",
+    "trigger_key": "cpi_surprise_up",
+    "signal_type": "risk_off",
+    "asset_ticker": "SPY",
+    "expected_direction": "down",
+    "weight": 1.0,
+    "horizon": "1w",
+    "enabled": true
+  },
+  {
+    "rule_code": "geo-middle-east-oil",
+    "trigger_type": "region_tag",
+    "trigger_key": "MiddleEast:oil",
+    "signal_type": "oil_shock",
+    "asset_ticker": "WTI",
+    "expected_direction": "up",
+    "weight": 2.0,
+    "horizon": "intraday",
+    "enabled": true
+  },
+  {
+    "rule_code": "geo-middle-east-risk",
+    "trigger_type": "region_tag",
+    "trigger_key": "MiddleEast:conflict",
+    "signal_type": "risk_off",
+    "asset_ticker": "SPY",
+    "expected_direction": "down",
+    "weight": 1.0,
+    "horizon": "intraday",
+    "enabled": true
+  }
+]
