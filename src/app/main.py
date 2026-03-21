@@ -11,12 +11,21 @@ from app.api.portfolio_scenarios import router as portfolio_scenarios_router
 from app.api.signals import router as signals_router
 from app.core.config import get_settings
 from app.core.logging import configure_logging
+from app.db.session import get_session_factory, init_db
+from app.services.bootstrap_seed import seed_assets, seed_signal_rules
 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     configure_logging()
     get_settings()
+    init_db()
+    db = get_session_factory()()
+    try:
+        seed_assets(db)
+        seed_signal_rules(db)
+    finally:
+        db.close()
     yield
 
 

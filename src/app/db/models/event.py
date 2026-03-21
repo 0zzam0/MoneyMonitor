@@ -3,8 +3,7 @@ from __future__ import annotations
 from datetime import datetime
 from typing import List, Optional
 
-from sqlalchemy import DateTime, Float, String, Text, UniqueConstraint
-from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy import JSON, DateTime, Float, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
@@ -28,6 +27,6 @@ class Event(Base):
     source: Mapped[str] = mapped_column(String(32), index=True)
     original_url: Mapped[Optional[str]] = mapped_column(String(1024), nullable=True)
     raw_text: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
-    tags: Mapped[Optional[List[str]]] = mapped_column(JSONB, nullable=True)
+    tags: Mapped[Optional[List[str]]] = mapped_column(JSON, nullable=True)
 
     signals = relationship("Signal", back_populates="event")

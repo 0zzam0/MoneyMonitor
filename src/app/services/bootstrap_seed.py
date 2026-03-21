@@ -2,6 +2,11 @@ import json
 from pathlib import Path
 from typing import Any, List
 
+from sqlalchemy.orm import Session
+
+from app.db.models.asset import Asset
+from app.db.models.signal_rule import SignalRule
+
 FIXTURES_DIR = Path("assets/fixtures")
 
 
@@ -16,3 +21,23 @@ def load_seed_assets() -> List[dict[str, Any]]:
 
 def load_seed_signal_rules() -> List[dict[str, Any]]:
     return _load_fixture("seed_signal_rules.json")
+
+
+def seed_assets(session: Session) -> None:
+    for payload in load_seed_assets():
+        existing = session.query(Asset).filter(Asset.ticker == payload["ticker"]).one_or_none()
+        if existing is None:
+            session.add(Asset(**payload))
+    session.commit()
+
+
+def seed_signal_rules(session: Session) -> None:
+    for payload in load_seed_signal_rules():
+        existing = (
+            session.query(SignalRule)
+            .filter(SignalRule.rule_code == payload["rule_code"])
+            .one_or_none()
+        )
+        if existing is None:
+            session.add(SignalRule(**payload))
+    session.commit()
