@@ -1,26 +1,16 @@
 from typing import List
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
+from sqlalchemy.orm import Session
 
+from app.db.session import get_db
 from app.schemas.signal import SignalResponse
-from app.services.signal_engine import build_signals_for_event, build_signals_for_macro_observation
+from app.services.signal_data import list_recent_signals
 
 router = APIRouter(prefix="/signals", tags=["signals"])
+db_dependency = Depends(get_db)
 
 
 @router.get("", response_model=List[SignalResponse])
-def list_signals() -> List[SignalResponse]:
-    event = {
-        "category": "geopolitics",
-        "region": "MiddleEast",
-        "tags": ["oil", "conflict"],
-        "severity": 0.9,
-    }
-    macro = {
-        "series_code": "CPIAUCSL",
-        "value": 3.3,
-        "previous_value": 3.1,
-        "tags": ["cpi_surprise_up"],
-    }
-    signals = build_signals_for_event(event, rules=[]) + build_signals_for_macro_observation(macro)
-    return [SignalResponse(**signal) for signal in signals]
+def list_signals(db: Session = db_dependency) -> List[SignalResponse]:
+    return [SignalResponse(**row) for row in list_recent_signals(db)]

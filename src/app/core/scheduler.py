@@ -1,45 +1,52 @@
 from typing import Any, Callable, Dict
 
+from app.db.session import get_session_factory
+from app.services.event_data import store_event_records
 from app.services.ingestion.macro import fetch_macro_series
 from app.services.ingestion.market import fetch_market_series
 from app.services.ingestion.news import fetch_news_events
-from app.services.signal_engine import build_signals_for_event, build_signals_for_macro_observation
+from app.services.macro_data import store_macro_records
+from app.services.market_data import store_market_records
+from app.services.signal_data import refresh_signals
 
 
 def _fetch_macro_job() -> Dict[str, Any]:
-    records = fetch_macro_series()
-    return {"status": "accepted", "records": len(records)}
+    db = get_session_factory()()
+    try:
+        records = fetch_macro_series()
+        stored = store_macro_records(db, records)
+        return {"status": "accepted", "records": stored}
+    finally:
+        db.close()
 
 
 def _fetch_market_job() -> Dict[str, Any]:
-    records = fetch_market_series()
-    return {"status": "accepted", "records": len(records)}
+    db = get_session_factory()()
+    try:
+        records = fetch_market_series()
+        stored = store_market_records(db, records)
+        return {"status": "accepted", "records": stored}
+    finally:
+        db.close()
 
 
 def _fetch_news_job() -> Dict[str, Any]:
-    records = fetch_news_events()
-    return {"status": "accepted", "records": len(records)}
+    db = get_session_factory()()
+    try:
+        records = fetch_news_events()
+        stored = store_event_records(db, records)
+        return {"status": "accepted", "records": stored}
+    finally:
+        db.close()
 
 
 def _refresh_signals_job() -> Dict[str, Any]:
-    event_signals = build_signals_for_event(
-        {
-            "category": "geopolitics",
-            "region": "MiddleEast",
-            "tags": ["oil", "conflict"],
-            "severity": 0.9,
-        },
-        rules=[],
-    )
-    macro_signals = build_signals_for_macro_observation(
-        {
-            "series_code": "CPIAUCSL",
-            "value": 3.3,
-            "previous_value": 3.1,
-            "tags": ["cpi_surprise_up"],
-        }
-    )
-    return {"status": "accepted", "records": len(event_signals) + len(macro_signals)}
+    db = get_session_factory()()
+    try:
+        stored = refresh_signals(db)
+        return {"status": "accepted", "records": stored}
+    finally:
+        db.close()
 
 
 JOB_REGISTRY: Dict[str, Callable[[], Dict[str, Any]]] = {
