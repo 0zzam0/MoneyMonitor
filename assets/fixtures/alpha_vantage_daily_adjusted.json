@@ -1,0 +1,24 @@
+{
+  "Meta Data": {
+    "1. Information": "Daily Prices",
+    "2. Symbol": "SPY"
+  },
+  "Time Series (Daily)": {
+    "2026-03-20": {
+      "1. open": "524.10",
+      "2. high": "529.00",
+      "3. low": "523.50",
+      "4. close": "528.55",
+      "5. adjusted close": "528.55",
+      "6. volume": "75432123"
+    },
+    "2026-03-19": {
+      "1. open": "520.10",
+      "2. high": "525.00",
+      "3. low": "519.40",
+      "4. close": "524.05",
+      "5. adjusted close": "524.05",
+      "6. volume": "71234000"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "status": "ok",
+  "articles": [
+    {
+      "title": "Middle East conflict raises oil supply fears",
+      "description": "Analysts warn the conflict could disrupt crude shipments across the region.",
+      "publishedAt": "2026-03-20T08:30:00Z",
+      "url": "https://example.com/middle-east-oil"
+    },
+    {
+      "title": "US CPI surprise keeps Federal Reserve cautious",
+      "description": "Fresh inflation data reinforces expectations for a slower easing cycle.",
+      "publishedAt": "2026-03-19T13:00:00Z",
+      "url": "https://example.com/us-cpi-fed"
+    }
+  ]
+}
