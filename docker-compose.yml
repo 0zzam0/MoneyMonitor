@@ -1,0 +1,54 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: moneymonitor
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d moneymonitor"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    environment:
+      APP_NAME: MoneyMonitor
+      ENVIRONMENT: development
+      DEBUG: "false"
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@db:5432/moneymonitor
+      FRED_API_KEY: ${FRED_API_KEY:-replace-me}
+      ALPHA_VANTAGE_API_KEY: ${ALPHA_VANTAGE_API_KEY:-replace-me}
+      NEWSAPI_API_KEY: ${NEWSAPI_API_KEY:-replace-me}
+      KIS_APP_KEY: ${KIS_APP_KEY:-replace-me}
+      KIS_APP_SECRET: ${KIS_APP_SECRET:-replace-me}
+      KIS_ACCESS_TOKEN: ${KIS_ACCESS_TOKEN:-replace-me}
+      KIS_BASE_URL: ${KIS_BASE_URL:-https://openapivts.koreainvestment.com:29443}
+      OPENDART_API_KEY: ${OPENDART_API_KEY:-replace-me}
+      PYTHONPATH: /app/src
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    environment:
+      VITE_BACKEND_PROXY_TARGET: http://backend:8000
+    depends_on:
+      - backend
+    ports:
+      - "5173:5173"
+
+volumes:
+  postgres_data:

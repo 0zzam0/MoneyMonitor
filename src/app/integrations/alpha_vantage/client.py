@@ -15,7 +15,7 @@ class AlphaVantageClient:
             self.BASE_URL,
             params={
                 "apikey": self.api_key,
-                "function": "TIME_SERIES_DAILY_ADJUSTED",
+                "function": "TIME_SERIES_DAILY",
                 "symbol": symbol,
                 "outputsize": "compact",
             },

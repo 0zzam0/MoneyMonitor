@@ -38,7 +38,8 @@ def test_assets_endpoint_reads_from_database() -> None:
     response = client.get("/assets")
 
     assert response.status_code == 200
-    assert response.json()[0]["ticker"] == "DXY"
+    tickers = {row["ticker"] for row in response.json()}
+    assert {"DXY", "SPY", "360750"} <= tickers
     app.dependency_overrides.clear()
     db.close()
 

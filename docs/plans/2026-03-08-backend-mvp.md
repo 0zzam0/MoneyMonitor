@@ -609,3 +609,30 @@ Expected: PASS
 git add docs/plans/2026-03-08-backend-mvp.md
 git commit -m "chore: finalize backend mvp implementation notes"
 ```
+
+## Implementation Notes
+
+- The FastAPI lifespan now starts a real APScheduler `BackgroundScheduler` and shuts it down cleanly on app exit, rather than exposing only a manual job registry.
+- The `make dev` target exports `PYTHONPATH=src` so the source-layout app can boot without requiring an editable install first.
+- Settings parsing was hardened so unrelated shell values such as `DEBUG=release` do not crash local development or test runs; unknown debug strings now fall back to `False`.
+- The default local PostgreSQL URL now targets `postgresql+psycopg:///moneymonitor`, which matches a plain `createdb moneymonitor` setup better than a hard-coded `postgres` role/password.
+- The original backend-only scope expanded into a guided dashboard implementation. The repository now includes a React Router frontend, Docker Compose runtime, dashboard aggregation APIs, expanded asset metadata, and provider-symbol mappings to support KR/US monitoring use cases.
+- Alpha Vantage ingestion was adjusted to work with the free-plan daily series endpoint instead of assuming premium adjusted data availability.
+- NewsAPI normalization now avoids persisting long article URLs into short `external_id` columns, which removed a real ingestion failure during live testing.
+- KIS and Open DART integrations were added as optional provider layers for KR market data and KR reference metadata. Their use is kept behind backend-only configuration so secrets do not cross into the frontend.
+- Section 3 real-time delivery is implemented with `KIS websocket -> FastAPI backend -> SSE -> frontend`, using in-memory KR live quote snapshots to patch dashboard payloads at read time.
+- Local verification and runtime operations on macOS should use `python3 -m pip` or `pip3` rather than assuming an unqualified `pip` binary.
+
+## Completion Update (2026-03-22)
+
+The original plan has been materially completed and extended beyond the initial backend-only target:
+
+- backend MVP APIs are present
+- dashboard aggregate APIs are present
+- frontend monitoring UI is present
+- Docker runtime is present
+- KR real-time streaming path is present
+
+For the dated implementation snapshot, section 2/3 outcome, and sub-agent agreement summary, see:
+
+- `docs/plans/2026-03-22-guided-dashboard-wrapup.md`

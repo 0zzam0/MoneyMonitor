@@ -26,3 +26,26 @@ Use Conventional Commits (`feat:`, `fix:`, `chore:`, `refactor:`) so release not
 
 ## Security & Configuration Tips
 Never commit `.env` or credential exports; store shared secrets in 1Password and load them via `cp env.example .env.local`. Mask account numbers in fixtures, redact API responses before persisting them, rotate tokens used in integration tests quarterly, and include a risk note with every `infra/` change.
+
+## Reference Documents
+Use the following project references alongside this file when the work requires more specific local guidance:
+
+- `docs/reference/code-conventions.md` for repository-specific code layout, formatting, frontend/backend boundaries, testing expectations, and secret-handling rules
+- `docs/reference/team-roles.md` for current sub-agent role ownership, decision boundaries, and handoff expectations across backend, frontend, research, and design work
+
+## Session Onboarding Order
+When a new Codex session starts, read project documents in this order before making assumptions about direction or architecture:
+
+1. `AGENTS.md`
+2. `docs/reference/code-conventions.md`
+3. `docs/reference/team-roles.md`
+4. `docs/plans/2026-03-22-guided-dashboard-wrapup.md`
+5. `docs/plans/2026-03-08-backend-mvp.md`
+
+Use this sequence as the default orientation path:
+
+- `AGENTS.md` sets repository rules and operating constraints
+- `code-conventions.md` explains the actual local code layout and implementation conventions
+- `team-roles.md` explains current sub-agent ownership and decision boundaries
+- `2026-03-22-guided-dashboard-wrapup.md` captures the latest delivered state, section outcomes, and current system shape
+- `2026-03-08-backend-mvp.md` captures the longer-running implementation plan and deviations from the original backend-only scope

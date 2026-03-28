@@ -1,3 +1,5 @@
+from typing import List, Optional
+
 from pydantic import BaseModel
 
 
@@ -11,3 +13,8 @@ class AssetResponse(BaseModel):
     risk_asset: bool
     inflation_hedge: bool
     data_source: str
+    country: Optional[str] = None
+    theme: Optional[str] = None
+    vehicle: Optional[str] = None
+    sensitivity_tags: Optional[List[str]] = None
+    learning_label: Optional[str] = None

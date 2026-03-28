@@ -25,6 +25,11 @@ def list_assets(db: Session = db_dependency) -> List[AssetResponse]:
             risk_asset=asset.risk_asset,
             inflation_hedge=asset.inflation_hedge,
             data_source=asset.data_source,
+            country=asset.country,
+            theme=asset.theme,
+            vehicle=asset.vehicle,
+            sensitivity_tags=asset.sensitivity_tags,
+            learning_label=asset.learning_label,
         )
         for asset in assets
     ]

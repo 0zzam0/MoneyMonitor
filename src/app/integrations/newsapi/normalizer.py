@@ -14,7 +14,7 @@ def normalize_articles(payload: Dict[str, Any]) -> List[Dict[str, Any]]:
 
         normalized.append(
             {
-                "external_id": article.get("url"),
+                "external_id": None,
                 "title": title,
                 "summary": description,
                 "occurred_at": article.get("publishedAt"),

@@ -24,3 +24,13 @@ def alpha_vantage_payload() -> Dict[str, Any]:
 @pytest.fixture
 def newsapi_payload() -> Dict[str, Any]:
     return _load("newsapi_articles.json")
+
+
+@pytest.fixture
+def kis_quote_payload() -> Dict[str, Any]:
+    return _load("kis_domestic_price.json")
+
+
+@pytest.fixture
+def dart_company_payload() -> Dict[str, Any]:
+    return _load("dart_company.json")
